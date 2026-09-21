@@ -1,0 +1,18 @@
+
+package com.example.studentmanager.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class PageController {
+
+    @GetMapping({"/students", "/student.html"})
+    public String students(Model model) {
+
+        model.addAttribute("pageTitle", "Quản lý sinh viên");
+
+        return "students";
+    }
+}

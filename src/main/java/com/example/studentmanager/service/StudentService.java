@@ -1,0 +1,72 @@
+package com.example.studentmanager.service;
+
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+
+import com.example.studentmanager.entity.Student;
+import com.example.studentmanager.repository.StudentRepository;
+
+@Service
+public class StudentService {
+
+    private final StudentRepository studentRepository;
+
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
+    }
+
+    // Lấy tất cả sinh viên
+    public List<Student> getAll() {
+        return studentRepository.findAll();
+    }
+
+    // Tìm kiếm sinh viên
+    public List<Student> search(String keyword) {
+
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return studentRepository.findAll();
+        }
+
+        String value = keyword.trim();
+
+        return studentRepository
+                .findByStudentCodeContainingIgnoreCaseOrFullNameContainingIgnoreCaseOrEmailContainingIgnoreCaseOrPhoneContainingIgnoreCase(
+                        value,
+                        value,
+                        value,
+                        value
+                );
+    }
+
+    // Tìm sinh viên theo ID
+    public Student getById(UUID id) {
+        return studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Không tìm thấy sinh viên với id: " + id
+                        )
+                );
+    }
+
+    // Tìm theo mã sinh viên
+    public List<Student> getByCode(String code) {
+        return studentRepository.findByStudentCodeIgnoreCase(code);
+    }
+
+    // Thêm hoặc cập nhật
+    public Student save(Student student) {
+        return studentRepository.save(student);
+    }
+
+    // Xóa theo ID
+    public void delete(UUID id) {
+        studentRepository.deleteById(id);
+    }
+
+    // Xóa tất cả
+    public void deleteAll() {
+        studentRepository.deleteAll();
+    }
+}

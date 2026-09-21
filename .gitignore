@@ -1,10 +1,46 @@
-HELP.md
+# =========================================================================
+# Maven Build & Outputs
+# =========================================================================
 target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
 .mvn/wrapper/maven-wrapper.jar
+
+# Giữ lại thư mục target nếu nó nằm trong src (trường hợp đặc biệt)
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+# =========================================================================
+# Gradle Build (Nếu có dùng)
+# =========================================================================
+build/
+.gradle/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# =========================================================================
+# Java Compiled Files
+# =========================================================================
+*.class
+*.log
+*.ctxt
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# =========================================================================
+# Spring Tool Suite (STS) & Eclipse
+# =========================================================================
 .apt_generated
 .classpath
 .factorypath
@@ -12,22 +48,38 @@ target/
 .settings
 .springBeans
 .sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
 
-### IntelliJ IDEA ###
-.idea
+# =========================================================================
+# IntelliJ IDEA
+# =========================================================================
+.idea/
 *.iws
 *.iml
 *.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
 
-### NetBeans ###
+# =========================================================================
+# NetBeans
+# =========================================================================
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
 
-### VS Code ###
+# =========================================================================
+# Visual Studio Code (VS Code)
+# =========================================================================
 .vscode/
+
+# =========================================================================
+# Hệ điều hành (OS) & Tài liệu bổ sung
+# =========================================================================
+.DS_Store
+Thumbs.db
+HELP.md
